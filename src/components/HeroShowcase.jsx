@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronLeft,
@@ -28,9 +28,31 @@ export default function HeroShowcase({
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [justAddedId, setJustAddedId] = useState(null);
+  const feedbackTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (feedbackTimerRef.current) {
+        window.clearTimeout(feedbackTimerRef.current);
+      }
+    };
+  }, []);
 
   const total = showcaseSlides.length;
   const activeItem = showcaseSlides[activeIndex];
+  const isJustAdded = justAddedId === activeItem.id;
+
+  const handleOrderClick = () => {
+    onOrderActiveItem(activeItem);
+    setJustAddedId(activeItem.id);
+    if (feedbackTimerRef.current) {
+      window.clearTimeout(feedbackTimerRef.current);
+    }
+    feedbackTimerRef.current = window.setTimeout(() => {
+      setJustAddedId(null);
+    }, 1100);
+  };
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + total) % total);
@@ -143,7 +165,16 @@ export default function HeroShowcase({
               aria-label={`Buka keranjang (${cartCount} item)`}
             >
               <ShoppingBag className="h-3.5 w-3.5 text-[#1E1510]" />
-              <span>KERANJANG ({cartCount})</span>
+              <span>KERANJANG</span>
+              <motion.span
+                key={cartCount}
+                initial={{ scale: cartCount > 0 ? 1.35 : 1 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 450, damping: 18 }}
+                className="inline-block"
+              >
+                ({cartCount})
+              </motion.span>
             </button>
 
             <button
@@ -300,10 +331,14 @@ export default function HeroShowcase({
 
                   <button
                     type="button"
-                    onClick={() => onOrderActiveItem(activeItem)}
-                    className="cursor-pointer rounded-full border-2 border-[#1E1510] bg-white px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#1E1510] uppercase transition-colors hover:bg-[#1E1510] hover:text-white active:scale-95"
+                    onClick={handleOrderClick}
+                    className={`cursor-pointer rounded-full border-2 border-[#1E1510] px-5 py-2.5 text-xs font-extrabold tracking-wider uppercase transition-colors active:scale-95 ${
+                      isJustAdded
+                        ? 'bg-[#0D5C36] border-[#0D5C36] text-white'
+                        : 'bg-white text-[#1E1510] hover:bg-[#1E1510] hover:text-white'
+                    }`}
                   >
-                    + ORDER SEKARANG
+                    {isJustAdded ? 'DITAMBAHKAN ✓' : '+ ORDER SEKARANG'}
                   </button>
 
                   <button
@@ -393,10 +428,14 @@ export default function HeroShowcase({
 
                 <button
                   type="button"
-                  onClick={() => onOrderActiveItem(activeItem)}
-                  className="cursor-pointer rounded-full border-2 border-[#1E1510] bg-white px-4 py-2.5 text-[11px] font-extrabold tracking-wider text-[#1E1510] uppercase active:scale-95"
+                  onClick={handleOrderClick}
+                  className={`cursor-pointer rounded-full border-2 border-[#1E1510] px-4 py-2.5 text-[11px] font-extrabold tracking-wider uppercase transition-colors active:scale-95 ${
+                    isJustAdded
+                      ? 'bg-[#0D5C36] border-[#0D5C36] text-white'
+                      : 'bg-white text-[#1E1510]'
+                  }`}
                 >
-                  + ORDER SEKARANG
+                  {isJustAdded ? 'DITAMBAHKAN ✓' : '+ ORDER SEKARANG'}
                 </button>
 
                 <button

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Info, Minus, Plus } from 'lucide-react';
+import { Info, Minus, Plus, ShoppingBag } from 'lucide-react';
 import { formatRupiah, showcaseSlides, storeConfig } from '../data/products';
 import GabinShowcaseVisual from './GabinShowcaseVisual';
 
@@ -8,10 +8,7 @@ function CatalogThumbnail({ item }) {
 
   if (!item.image || imgFailed) {
     return (
-      <div
-        className="flex aspect-square w-full items-center justify-center rounded-xl p-4"
-        style={{ backgroundColor: item.pastelBg }}
-      >
+      <div className="flex aspect-square w-full items-center justify-center rounded-xl border border-[#1E1510]/10 bg-[#FAF9F5] p-4">
         <GabinShowcaseVisual item={item} className="h-full w-full" />
       </div>
     );
@@ -32,9 +29,11 @@ function CatalogThumbnail({ item }) {
 
 export default function QuickCatalogSection({
   cartItems,
+  totalCartCount = 0,
   onAddToCart,
   onUpdateQuantity,
   onOpenDetail,
+  onOpenCart,
 }) {
   const getQuantity = (id) =>
     cartItems.find((item) => item.id === id)?.quantity ?? 0;
@@ -63,6 +62,16 @@ export default function QuickCatalogSection({
             <span className="rounded-full bg-[#1E1510] px-3 py-1 text-white">
               {storeConfig.serviceArea}
             </span>
+            {totalCartCount > 0 && (
+              <button
+                type="button"
+                onClick={onOpenCart}
+                className="hidden cursor-pointer items-center gap-1.5 rounded-full border border-[#1E1510] bg-white px-3.5 py-1 text-[11px] font-extrabold tracking-wider text-[#1E1510] uppercase transition-colors hover:bg-[#1E1510] hover:text-white md:inline-flex"
+              >
+                <ShoppingBag className="h-3 w-3" />
+                <span>LIHAT KERANJANG ({totalCartCount})</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -116,7 +125,7 @@ export default function QuickCatalogSection({
                   </p>
                 </div>
 
-                {/* Price + Stepper (- qty +) */}
+                {/* Price + Add / Synced Stepper (- qty +) */}
                 <div className="mt-4 border-t border-[#1E1510]/10 pt-3.5">
                   <div className="mb-3 flex items-baseline justify-between gap-2">
                     <div className="flex items-baseline gap-1.5">
@@ -134,15 +143,22 @@ export default function QuickCatalogSection({
                     </span>
                   </div>
 
-                  {/* Stepper - qty + */}
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex w-full items-center justify-between rounded-full border border-[#1E1510]/20 bg-[#FAF9F5] p-1">
+                  {qty === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => onAddToCart(item)}
+                      className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#1E1510] px-4 text-[11px] font-extrabold tracking-wider text-white uppercase transition-colors hover:bg-[#0D5C36] active:scale-95"
+                    >
+                      <Plus className="h-3.5 w-3.5" />
+                      <span>Tambah ke Keranjang</span>
+                    </button>
+                  ) : (
+                    <div className="flex h-10 w-full items-center justify-between rounded-full border border-[#1E1510] bg-[#FAF9F5] p-1">
                       <button
                         type="button"
                         onClick={() => onUpdateQuantity(item.id, qty - 1)}
-                        disabled={qty === 0}
                         aria-label={`Kurangi ${item.name}`}
-                        className="inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#1E1510] transition-colors hover:bg-[#1E1510] hover:text-white disabled:cursor-not-allowed disabled:opacity-35"
+                        className="inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full bg-white text-[#1E1510] transition-colors hover:bg-[#1E1510] hover:text-white"
                       >
                         <Minus className="h-3.5 w-3.5" />
                       </button>
@@ -153,18 +169,14 @@ export default function QuickCatalogSection({
 
                       <button
                         type="button"
-                        onClick={() =>
-                          qty === 0
-                            ? onAddToCart(item)
-                            : onUpdateQuantity(item.id, qty + 1)
-                        }
+                        onClick={() => onUpdateQuantity(item.id, qty + 1)}
                         aria-label={`Tambah ${item.name}`}
                         className="inline-flex h-8 w-9 cursor-pointer items-center justify-center rounded-full bg-[#1E1510] text-white transition-colors hover:bg-[#0D5C36]"
                       >
                         <Plus className="h-3.5 w-3.5" />
                       </button>
                     </div>
-                  </div>
+                  )}
                 </div>
               </article>
             );

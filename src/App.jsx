@@ -71,7 +71,6 @@ function App() {
 
   const handleOrderFromHero = (activeItem) => {
     handleAddToCart(activeItem);
-    setIsCartOpen(true);
   };
 
   const handleUpdateQuantity = (id, nextQty) => {
@@ -103,9 +102,11 @@ function App() {
 
         <QuickCatalogSection
           cartItems={cartItems}
+          totalCartCount={totalCartCount}
           onAddToCart={handleAddToCart}
           onUpdateQuantity={handleUpdateQuantity}
           onOpenDetail={(product) => setSelectedProduct(product)}
+          onOpenCart={() => setIsCartOpen(true)}
         />
 
         <EditorialInfoSection />

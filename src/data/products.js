@@ -9,12 +9,17 @@ export const storeConfig = {
   serviceArea: 'COD Area Kampus & Kurir Instan',
 };
 
+export const STORE_CONFIG = {
+  ...storeConfig,
+  whatsapp: storeConfig.whatsappNumber,
+};
+
 export function formatRupiah(amount) {
   return `Rp${Number(amount).toLocaleString('id-ID')}`;
 }
 
 export function buildWhatsAppUrl(message) {
-  return `https://wa.me/${storeConfig.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${STORE_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 export const products = [

@@ -3,7 +3,12 @@ import { MessageCircle, Minus, Plus, ShoppingBag, Trash2, X } from 'lucide-react
 import { STORE_CONFIG, formatRupiah } from '../data/products';
 import GabinShowcaseVisual from './GabinShowcaseVisual';
 
-const deliveryOptions = ['COD Area Kampus', 'Ambil di Stand', 'Kirim'];
+const deliveryOptions = ['COD Area Kampus', 'Kirim Kost'];
+
+const notesPlaceholders = {
+  'COD Area Kampus': 'Contoh: Gedung Kuliah B jam 13.00',
+  'Kirim Kost': 'Contoh: Kost Putra Jl. ... no 12 / minta ekstra es',
+};
 
 function CartThumb({ item }) {
   const [failed, setFailed] = useState(false);
@@ -77,7 +82,7 @@ export default function CartDrawer({
     ];
 
     if (notes.trim()) {
-      lines.push(`Lokasi COD / Catatan: ${notes.trim()}`);
+      lines.push(`Lokasi & Catatan: ${notes.trim()}`);
     }
 
     lines.push('', 'Mohon konfirmasi pesanan saya ya. Terima kasih!');
@@ -300,14 +305,14 @@ export default function CartDrawer({
                     htmlFor="order-notes"
                     className="block text-[11px] font-bold tracking-wider text-[#1E1510]/70 uppercase"
                   >
-                    Lokasi COD / Catatan (opsional)
+                    Lokasi &amp; Catatan (opsional)
                   </label>
                   <input
                     id="order-notes"
                     type="text"
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Contoh: Gedung Kuliah B jam 13.00 / minta ekstra es"
+                    placeholder={notesPlaceholders[deliveryMethod]}
                     className="mt-1 w-full rounded-xl border border-[#1E1510]/15 bg-[#FAF9F5] px-3 py-2 text-sm text-[#1E1510] placeholder-[#1E1510]/40 focus:border-[#1E1510] focus:outline-none"
                   />
                 </div>

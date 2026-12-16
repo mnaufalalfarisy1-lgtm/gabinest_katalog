@@ -316,7 +316,7 @@ export default function HeroShowcase({
                 </AnimatePresence>
               </div>
 
-              {/* Center: [Prev] [+ ORDER SEKARANG] [Next] */}
+              {/* Center: [Prev] [ORDER SEKARANG] [Next] */}
               <div className="col-span-4 flex flex-col items-center gap-2">
                 <div className="flex items-center justify-center gap-2.5">
                   <button
@@ -338,7 +338,7 @@ export default function HeroShowcase({
                         : 'bg-white text-[#1E1510] hover:bg-[#1E1510] hover:text-white'
                     }`}
                   >
-                    {isJustAdded ? 'DITAMBAHKAN ✓' : '+ ORDER SEKARANG'}
+                    {isJustAdded ? 'DITAMBAHKAN ✓' : 'ORDER SEKARANG'}
                   </button>
 
                   <button
@@ -435,7 +435,7 @@ export default function HeroShowcase({
                       : 'bg-white text-[#1E1510]'
                   }`}
                 >
-                  {isJustAdded ? 'DITAMBAHKAN ✓' : '+ ORDER SEKARANG'}
+                  {isJustAdded ? 'DITAMBAHKAN ✓' : 'ORDER SEKARANG'}
                 </button>
 
                 <button

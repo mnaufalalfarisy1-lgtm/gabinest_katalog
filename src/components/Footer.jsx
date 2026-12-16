@@ -41,7 +41,7 @@ export default function Footer() {
               className="inline-flex items-center justify-center gap-2 rounded-full bg-[#FAF9F5] px-5 py-2.5 text-xs font-extrabold tracking-wider text-[#1E1510] uppercase transition-colors hover:bg-[#0D5C36] hover:text-white"
             >
               <MessageCircle className="h-3.5 w-3.5" />
-              <span>WhatsApp (+{storeConfig.whatsappNumber})</span>
+              <span>WhatsApp ({storeConfig.whatsappDisplay})</span>
             </a>
           </div>
         </div>

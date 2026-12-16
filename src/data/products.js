@@ -2,11 +2,12 @@ export const storeConfig = {
   brandName: 'Gabinest',
   brandSubtitle: 'Gabin Ice Cream',
   tagline: 'Renyah di Luar, Lumer Dingin di Dalam',
-  whatsappNumber: '6281234567890',
-  instagramUsername: '@gabinest.id',
-  instagramUrl: 'https://instagram.com/gabinest.id',
+  whatsappNumber: '6281370577797',
+  whatsappDisplay: '+62 813-7057-7797',
+  instagramUsername: '@gabinestt',
+  instagramUrl: 'https://instagram.com/gabinestt',
   poSchedule: 'PO Senin–Kamis • Ready Jumat–Sabtu',
-  serviceArea: 'COD Area Kampus & Kurir Instan',
+  serviceArea: 'COD Area Kampus & Kirim Kost',
 };
 
 export const STORE_CONFIG = {
@@ -210,6 +211,6 @@ export const faqs = [
     id: 'jadwal-po',
     question: 'Kapan jadwal Pre-Order (PO) Gabinest dibuka?',
     answer:
-      'Pre-Order rutin dibuka setiap hari Senin–Kamis, dan seluruh pesanan batch fresh akan ready untuk COD maupun pengiriman setiap Jumat–Sabtu. Terkadang tersedia juga stok harian terbatas—pantau update-nya di Instagram @gabinest.id atau chat WhatsApp kami.',
+      'Pre-Order rutin dibuka setiap hari Senin–Kamis, dan seluruh pesanan batch fresh akan ready untuk COD maupun pengiriman setiap Jumat–Sabtu. Terkadang tersedia juga stok harian terbatas—pantau update-nya di Instagram @gabinestt atau chat WhatsApp kami.',
   },
 ];
